@@ -1,0 +1,29 @@
+{
+  "commit": null,
+  "config_hash": "db3bf9ef45557332a10f9c59b21328ae11233becc78fa88ac5fc964a7c745974",
+  "created": "2026-12-01T00:04:00.731810+00:00",
+  "duration_seconds": 186.0,
+  "error": "[Errno 2] No such file or directory: 'git'",
+  "extends": "s2-citywide-v1.1-2026-11-08",
+  "files": {
+    "capture_vs_share_nseb.png": "c95e946bbf3a7377e808d59258cf5b22640b5f832303bbc653b74f757d2d78c0",
+    "config.json": "f1f586b9474f9697ab57ef310fb123059fc9cc1b9a2a89a36683f794822b69de",
+    "model_card.md": "d5238c2d550f0c6873e917051f5fd9e0b46deb3b75b07bd519a71fb5bc9de391",
+    "nseb_backtest.json": "2b0d5cfbfc1ca1db8572c8b1a7223abe471d1486609b51f4883833ba2bcdc9a8",
+    "nseb_contiguity.json": "5894515ffe07b9390e824b65ef71becbd19497fa09ea5f46faf148c39ba6e5bc",
+    "nseb_rolling_origin.json": "b7f52b07fbdc7dc006cfa5d23beec9c32aa4c073b3940c08c6aeb11ab5dbc95d",
+    "ranking_nseb_backtest2022.csv": "a66d860067de25b225cb9e617db1a927feffb231961d68a54bce02093b08d713",
+    "spatial_diagnostics.json": "54f51e863bbb584d9938c1c543756b0f2058f27feb5d43751b7b90e124ac4b41"
+  },
+  "independent_refit_reproduced": true,
+  "latest_pointer_changed": false,
+  "method_d_label": "post-hoc extension, hyperparameters selected on pre-2023 rolling origin; not the FSR primary method",
+  "ranking_hash_d": "e69e9e1c6b89e14693ab5a77b433e431f7f5a2d2486827e2c49894f606b4369a",
+  "run_id": "s2-citywide-v1.2.1-nseb",
+  "schema_version": 1,
+  "selected": {
+    "alpha": 0.7,
+    "h": 250
+  },
+  "subsystem": "S2"
+}

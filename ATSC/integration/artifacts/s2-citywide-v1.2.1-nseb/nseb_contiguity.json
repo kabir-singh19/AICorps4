@@ -1,0 +1,78 @@
+{
+  "11pct": {
+    "A": {
+      "corridors": 12,
+      "flagged_miles": 114.16723882347515,
+      "flagged_sites": 1608,
+      "largest_length_mi": 106.8875018603887,
+      "mean_length_mi": 9.51393656862293,
+      "mean_sites": 134.0,
+      "singletons": 1
+    },
+    "B": {
+      "corridors": 149,
+      "flagged_miles": 50.57077367449297,
+      "flagged_sites": 770,
+      "largest_length_mi": 28.165357350812606,
+      "mean_length_mi": 0.33940116560062394,
+      "mean_sites": 5.167785234899329,
+      "singletons": 85
+    },
+    "C": {
+      "corridors": 113,
+      "flagged_miles": 50.53501619122351,
+      "flagged_sites": 751,
+      "largest_length_mi": 35.566484973102,
+      "mean_length_mi": 0.4472125326656948,
+      "mean_sites": 6.646017699115045,
+      "singletons": 66
+    },
+    "D": {
+      "corridors": 86,
+      "flagged_miles": 50.591730999083865,
+      "flagged_sites": 720,
+      "largest_length_mi": 30.602530636738877,
+      "mean_length_mi": 0.5882759418498124,
+      "mean_sites": 8.372093023255815,
+      "singletons": 52
+    }
+  },
+  "hin_share": {
+    "A": {
+      "corridors": 12,
+      "flagged_miles": 114.16723882347515,
+      "flagged_sites": 1608,
+      "largest_length_mi": 106.8875018603887,
+      "mean_length_mi": 9.51393656862293,
+      "mean_sites": 134.0,
+      "singletons": 1
+    },
+    "B": {
+      "corridors": 89,
+      "flagged_miles": 114.1784921696372,
+      "flagged_sites": 1804,
+      "largest_length_mi": 93.31041011243936,
+      "mean_length_mi": 1.282904406400418,
+      "mean_sites": 20.269662921348313,
+      "singletons": 44
+    },
+    "C": {
+      "corridors": 75,
+      "flagged_miles": 114.18007404576636,
+      "flagged_sites": 1735,
+      "largest_length_mi": 95.91983540265673,
+      "mean_length_mi": 1.5224009872768849,
+      "mean_sites": 23.133333333333333,
+      "singletons": 39
+    },
+    "D": {
+      "corridors": 73,
+      "flagged_miles": 114.16116493418275,
+      "flagged_sites": 1669,
+      "largest_length_mi": 101.20488608561762,
+      "mean_length_mi": 1.5638515744408596,
+      "mean_sites": 22.863013698630137,
+      "singletons": 35
+    }
+  }
+}

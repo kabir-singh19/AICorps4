@@ -1,0 +1,11 @@
+{"event": "setup_done", "t": 8.5, "sites": 6656, "pairs": 64706, "leakage_seeded_cases": 5}
+{"event": "fold_done", "t": 19.5, "cutoff": "2019-12-31", "test_year": 2020, "test_ka": 30, "c_capture": 0.8, "seconds": 10.9}
+{"event": "fold_done", "t": 33.7, "cutoff": "2020-12-31", "test_year": 2021, "test_ka": 36, "c_capture": 0.8888888888888888, "seconds": 14.0}
+{"event": "fold_done", "t": 62.9, "cutoff": "2021-12-31", "test_year": 2022, "test_ka": 52, "c_capture": 0.9230769230769231, "seconds": 29.1}
+{"event": "selected", "t": 62.9, "alpha": 0.7, "h": 250, "mean_capture": 0.8309116809116809, "c_mean_capture": 0.8706552706552707}
+{"event": "fitted", "t": 114.9, "kind": "segment", "train_rows": 20088, "train_years": [2019, 2020, 2021, 2022], "spf": "NB2 MLE (newton)", "spf_k": 1.469067581837945, "mleb_k": 0.31979081601682446, "rounds_mleb": 506, "stack_weights": [0.0, 0.0, 0.0, 1.243], "seconds": 51.8}
+{"event": "fitted", "t": 136.5, "kind": "intersection", "train_rows": 6536, "train_years": [2019, 2020, 2021, 2022], "spf": "NB2 MLE (newton)", "spf_k": 0.6491770454530422, "mleb_k": 0.08800064426848235, "rounds_mleb": 813, "stack_weights": [0.246, 0.429, 0.243, 0.265], "seconds": 21.5}
+{"event": "abc_reproduce_v1_1", "t": 137.1, "ok": true}
+{"event": "independent_refit", "t": 183.2, "reproduced": true, "ranking_hash": "e69e9e1c6b89e14693ab5a77b433e431f7f5a2d2486827e2c49894f606b4369a"}
+{"event": "diagnostics_done", "t": 185.1, "morans_i_ka": 0.008720081007137392, "p": 0.077}
+{"event": "run_complete", "t": 186.0, "path": "integration/artifacts/s2-citywide-v1.2.1-nseb", "seconds": 186.0, "selected": {"alpha": 0.7, "h": 250, "fold_capture": [0.7, 0.8888888888888888, 0.9038461538461539], "mean_capture": 0.8309116809116809}, "ranking_hash": "e69e9e1c6b89e14693ab5a77b433e431f7f5a2d2486827e2c49894f606b4369a", "refit_ok": true, "ka11": {"KA": {"D-A": {"difference": -0.11695906432748537, "ci_low": -0.17543859649122806, "ci_high": -0.06432748538011701}, "D-C": {"difference": -0.01754385964912286, "ci_low": -0.052631578947368474, "ci_high": 0.011695906432748537}, "D-B": {"difference": -0.0292397660818714, "ci_low": -0.07602339181286544, "ci_high": 0.011695906432748537}}}}

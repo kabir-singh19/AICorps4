@@ -237,6 +237,22 @@ def boot():
         tree_line(f"{len(S.tc):,} held-out crashes from 2023-2025 loaded, {ka} fatal or serious on mapped sites")
     ok_line("frozen-2022 models ready", f"{time.monotonic() - t0:.1f} s", branch="└─")
 
+    section("METHOD D  NS-EB, post-hoc extension (not the FSR primary method)")
+    S.dart, S.D = core.nseb_artifacts(), None
+    if S.dart:
+        sel = S.dart["manifest"]["selected"]
+        t0 = time.monotonic()
+        with con.status("  building the 250 m site graph and smoothing method C's counts...", spinner="dots"):
+            S.D = core.nseb_live(S.bt, sel["alpha"], sel["h"])
+        ok_line(f"graph: {S.D['pairs']:,} site pairs within 250 m", f"{S.D['isolated']} isolated sites keep their own count")
+        ok_line(f"smoothing alpha {sel['alpha']}, h {sel['h']} m (frozen choice)", "selected on 2020-2022 folds only")
+        ok_line("alpha = 1 reproduces method C exactly", "bit for bit" if S.D["alpha1_equals_c"] else "DIFFERS", good=S.D["alpha1_equals_c"])
+        frozen = S.dart["manifest"]["ranking_hash_d"]
+        S.D["hash_ok"] = S.D["hash"] == frozen
+        ok_line("D ranking reproduces the frozen v1.2.1 run", f"{S.D['hash'][:12]}  [{time.monotonic() - t0:.1f} s]", good=S.D["hash_ok"], branch="└─")
+    else:
+        tree_line("v1.2.1 results not in this checkout; Method D screens are off", branch="└─", style="yellow")
+
     section("BUILT-IN TESTS")
     S.table = S.live["table"]
     S.rank = S.table.set_index("site_id")
@@ -443,6 +459,8 @@ def site_screen(S, sid):
     items = [("7", "ATSC vs HIN"), ("8", "sweep a feature")]
     if sid in S.memos:
         items.append(("9", "safety memo"))
+    if S.D:
+        items.append(("d", "method D view"))
     menu(items + [("m", "map"), ("r", "reset"), ("b", "back"), ("q", "quit")])
     con.print("  [grey50]or type a new road name to search[/]")
 
@@ -941,6 +959,32 @@ def selftest_screen(S):
         return h == S.manifest["ranking_hash"], f"fresh reload ranks every site again: {h[:12]}"
     run("reproducibility (second full reload)", repro)
 
+    if S.D:
+        def nseb_checks():
+            from scipy.sparse import csr_matrix
+            D = S.D
+            sums = np.asarray(D["w"].sum(axis=1)).ravel()
+            has = np.asarray((D["dist"] != 0).sum(axis=1)).ravel() > 0
+            rows_ok = bool(np.allclose(sums[has], 1.0)) and bool((sums[~has] == 0).all()) and D["w"].diagonal().sum() == 0
+            frozen = S.dart["manifest"]["ranking_hash_d"]
+            good = D["alpha1_equals_c"] and rows_ok and D["hash"] == frozen and isinstance(D["w"], csr_matrix)
+            return good, (f"alpha=1 equals C, rows sum to 1, no self loops, ranking hash {D['hash'][:12]} "
+                          f"{'matches' if D['hash'] == frozen else 'DIFFERS from'} the frozen run")
+        run("Method D graph and smoothing", nseb_checks)
+
+        def nseb_bootstrap():
+            rows = d_live_rows(S)
+            fz = S.dart["nseb_backtest"]
+            bad = 0
+            for target, name, share, rep, _ in rows:
+                scen = "11pct" if share == 0.11 else "hin_share"
+                ref = next(x for x in fz["targets"][target] if x["scenario"] == scen and x["length_basis"] == "icd_250ft")
+                for pair in ("D-A", "D-C", "D-B"):
+                    for key in ("difference", "ci_low", "ci_high"):
+                        bad += abs(rep["differences"][pair][key] - ref["differences"][pair][key]) > 1e-12
+            return bad == 0, f"{len(rows)} budgets x 3 paired differences reproduce the frozen v1.2.1 backtest"
+        run("Method D backtest and bootstrap", nseb_bootstrap)
+
     n = sum(results)
     con.print()
     con.print(Panel(Text(f"{n} of {len(results)} checks passed", style="bold black on green" if n == len(results) else "bold white on red",
@@ -952,10 +996,205 @@ def selftest_screen(S):
     pause()
 
 
+def _cap(m):
+    return f"{100 * m['capture']:.1f}%"
+
+
+def _diff(d):
+    return f"{100 * d['difference']:+.1f} pp [{100 * d['ci_low']:+.1f}, {100 * d['ci_high']:+.1f}]"
+
+
+def _verdict(d):
+    if d["ci_high"] < 0:
+        return Text("worse", style="bold cyan")
+    if d["ci_low"] > 0:
+        return Text("better", style="bold red")
+    return Text("tie", style="bold yellow")
+
+
+def d_live_rows(S):
+    """Live paired bootstrap for A, B, C, D at 11% and the HIN's share (cached on S)."""
+    if getattr(S, "d_rows", None) is not None:
+        return S.d_rows
+    from S2_Risk_Model_Backtest.backtest import bootstrap_capture
+    L = S.bt["sites"].risk_length_mi.to_numpy()
+    hs = float(L[S.bt["sites"].in_hin.astype(bool).to_numpy()].sum() / L.sum())
+    cfg = S.live["cfg"]
+    rows = []
+    for target, sev in (("KA", ("K", "A")), ("KABC", ("K", "A", "B", "C"))):
+        for name, share in (("11%", 0.11), (f"HIN share {100 * hs:.1f}%", hs)):
+            masks = S.core.nseb_masks(S.bt, S.D, target, share)
+            rep = bootstrap_capture(S.tc, masks, cfg["bootstrap_resamples"], cfg["seed"], severities=sev,
+                                    pairs=[("D", "A"), ("D", "C"), ("D", "B")])
+            rows.append((target, name, share, rep, masks))
+    S.d_rows = rows
+    return rows
+
+
+def nseb_screen(S):
+    """Method D: the math, the pre-2023 selection, the live 2023-2025 backtest, contiguity, diagnostics."""
+    cls()
+    status(S, "method D")
+    if not S.D or not S.tc:
+        con.print("  Method D needs the v1.2.1 results folder and the cached 2023-2025 crashes.")
+        pause()
+        return
+    art, sel = S.dart, S.dart["manifest"]["selected"]
+    con.print(Panel(Text(S.core.D_LABEL, style="bold yellow", justify="center"), border_style="yellow", box=box.ROUNDED, expand=False))
+    section("NETWORK-SMOOTHED EMPIRICAL BAYES")
+    con.print("  Sparse crashes drift along corridors from year to year, so a site's own history is noisy. D lets each site borrow\n"
+              "  from nearby sites on the road graph, then reuses method C's severity model and the same lengths.\n")
+    con.print("    [bold bright_white]w_ij[/]  = exp(-d_ij / h) / sum_k exp(-d_ik / h)          sites within 250 m, d in meters (EPSG:32614)")
+    con.print("    [bold bright_white]N~_i[/]  = alpha * N_i  +  (1 - alpha) * sum_j w_ij * N_j    N_i = method C's annual EB crash count")
+    con.print("    [bold bright_white]rate_i[/] = N~_i * P(KABC|crash) * P(KA|KABC) / length_i      K+A per mile per year\n")
+    ok_line(f"graph {S.D['pairs']:,} pairs, CSR rows sum to 1", f"{S.D['isolated']} isolated sites", branch="├─")
+    ok_line("alpha = 1 gives method C exactly", good=S.D["alpha1_equals_c"], branch="└─")
+    section("CHOOSING alpha AND h  rolling origin on pre-2023 data only")
+    ro = art["nseb_rolling_origin"]
+    tb = Table(box=box.SQUARE, border_style=BORDER, header_style="bold bright_white",
+               title="Mean K+A capture at 11% over 3 folds (fit through 2019, 2020, 2021; test the next year)", title_style="bold bright_white")
+    tb.add_column("alpha", justify="right")
+    for h in ro["grid_h"]:
+        tb.add_column(f"h = {h} m", justify="right")
+    for a in ro["grid_alpha"]:
+        cells = []
+        for h in ro["grid_h"]:
+            g = next(x for x in ro["grid"] if x["alpha"] == a and x["h"] == h)
+            hit = (a, h) == (sel["alpha"], sel["h"])
+            cells.append(Text(f"{g['mean_capture']:.3f}" + (" <" if hit else ""), style="bold black on green" if hit else "grey85"))
+        tb.add_row(str(a), *cells)
+    con.print(tb)
+    con.print(f"  Method C scored [bold]{ro['method_c']['mean_capture']:.3f}[/] on the same folds, above every smoothed setting. "
+              "The test years were never used to choose.", style="grey62")
+    pause("\n  Press Enter for the 2023-2025 backtest... ")
+
+    cls()
+    status(S, "method D")
+    section("2023-2025 BACKTEST  D frozen, paired bootstrap computed live")
+    with Progress(TextColumn("  {task.description}"), BarColumn(bar_width=30, complete_style="green", finished_style="green"),
+                  console=con, transient=True) as pr:
+        pr.add_task("1,000 paired resamples x 4 comparisons", total=None)
+        rows = d_live_rows(S)
+    frozen = art["nseb_backtest"]
+    tb = Table(box=box.SQUARE, border_style=BORDER, header_style="bold bright_white",
+               title="Share of 2023-2025 crashes on flagged roads (95% CI)", title_style="bold bright_white")
+    for c_ in ("crashes", "budget", "HIN (A)", "HSM (B)", "ATSC (C)", "NS-EB (D)", "D minus HIN", "D minus C"):
+        tb.add_column(c_, justify="left" if c_ in ("crashes", "budget") else "right")
+    same = True
+    for target, name, share, rep, _ in rows:
+        scen = "11pct" if share == 0.11 else "hin_share"
+        fz = next(x for x in frozen["targets"][target] if x["scenario"] == scen and x["length_basis"] == "icd_250ft")
+        same &= all(abs(rep["methods"][m]["capture"] - fz["methods"][m]["capture"]) < 1e-12 for m in "ABCD")
+        same &= abs(rep["differences"]["D-C"]["ci_low"] - fz["differences"]["D-C"]["ci_low"]) < 1e-12
+        m, d = rep["methods"], rep["differences"]
+        tb.add_row("K+A" if target == "KA" else "all injury", name, _cap(m["A"]), _cap(m["B"]), _cap(m["C"]), _cap(m["D"]),
+                   Text.assemble(_diff(d["D-A"]) + "  ", _verdict(d["D-A"])), Text.assemble(_diff(d["D-C"]) + "  ", _verdict(d["D-C"])))
+    con.print(tb)
+    con.print("  A verdict needs the whole interval on one side of zero. "
+              + ("[green]Matches the frozen v1.2.1 results.[/]" if same else "[red]Differs from the frozen v1.2.1 results.[/]"))
+    ka = next(r for r in rows if r[0] == "KA" and r[2] == 0.11)[3]["differences"]
+    beats = ka["D-C"]["ci_low"] > 0
+    con.print(f"\n  [bold bright_white]Result:[/] D {'beats' if beats else 'does not beat'} method C at the 11% budget "
+              f"(D minus C {_diff(ka['D-C'])}). It {'beats' if ka['D-A']['ci_low'] > 0 else 'does not beat'} the HIN there "
+              f"({_diff(ka['D-A'])}). That is reported as it came out.")
+    pause("\n  Press Enter for corridors and diagnostics... ")
+
+    cls()
+    status(S, "method D")
+    section("DO THE FLAGGED SITES FORM CORRIDORS?  connected flagged sites within 250 m")
+    L = S.bt["sites"].risk_length_mi.to_numpy(float)
+    tb = Table(box=box.SQUARE, border_style=BORDER, header_style="bold bright_white", title="K+A rankings, 11% of length",
+               title_style="bold bright_white")
+    for c_ in ("method", "flagged sites", "corridors", "mean length (mi)", "sites per corridor", "singletons"):
+        tb.add_column(c_, justify="left" if c_ == "method" else "right")
+    r11 = next(r for r in rows if r[0] == "KA" and r[2] == 0.11)
+    ids = S.bt["sites"].site_id.astype(str).to_numpy()
+    for name, label_ in (("A", "HIN"), ("B", "HSM (B)"), ("C", "ATSC (C)"), ("D", "NS-EB (D)")):
+        mask = np.isin(ids, list(r11[4][name]))
+        c_ = S.D["nseb"].contiguity(mask, S.D["dist"], L)
+        tb.add_row(label_, f"{int(mask.sum()):,}", f"{c_['corridors']}", f"{c_['mean_length_mi']:.2f}", f"{c_['mean_sites']:.1f}", f"{c_['singletons']}")
+    con.print(tb)
+    con.print("  Parallel roads within 250 m merge into one corridor; D is more contiguous than B and C but nowhere near the HIN.", style="grey62")
+    diag = art["spatial_diagnostics"]
+    section("POST-HOC DIAGNOSTICS  not used for selection")
+    from S2_Risk_Model_Backtest import spatial_diagnostics as sd
+    obs = np.zeros(len(ids))
+    pos = S.bt["pos"]
+    for c in S.tc:
+        if c["in_analysis_area"] and c["site_id"] is not None and c["severity"] in ("K", "A"):
+            obs[pos[str(c["site_id"])]] += 1
+    with con.status("  Moran's I on method C's residuals, 999 permutations...", spinner="dots"):
+        mi = sd.morans_i(obs - 3 * S.bt["preds"]["ML-EB"]["ka"], S.D["nseb"].adjacency(S.D["dist"], 250.0), 999, S.live["cfg"]["seed"])
+    fz = diag["morans_i"]["ka"]
+    ok_line(f"Moran's I of C's K+A residuals {mi['I']:+.4f}", f"z {mi['z']:+.2f}, p {mi['p_two_sided']:.3f}; "
+            + ("matches the saved run" if abs(mi["I"] - fz["I"]) < 1e-12 else "differs from the saved run"), good=abs(mi["I"] - fz["I"]) < 1e-12)
+    con.print("  [grey62]Close to 0 means C's misses are not clustered along corridors, so there is little for smoothing to recover.[/]")
+    bb = [r for r in diag["block_bootstrap"]["rows"] if r["pair"] == "D-C"]
+    wide = sum(r["block_width"] > r["iid_width"] for r in diag["block_bootstrap"]["rows"])
+    ok_line("spatial block bootstrap (1 km cells)", f"intervals wider than crash-level in {wide} of {len(diag['block_bootstrap']['rows'])} comparisons")
+    ok_line("Holm-adjusted D comparisons", f"{sum(r['holm_p_block'] < 0.05 for r in diag['block_bootstrap']['rows'])} of "
+            f"{len(diag['block_bootstrap']['rows'])} significant at 0.05")
+    auc = diag["capture_curve_auc"]["KA"]["differences"]["D-C"]
+    ok_line("capture-curve AUC, 1-30% of length, D minus C (K+A)", f"{auc['difference']:+.3f} [{auc['ci_low']:+.3f}, {auc['ci_high']:+.3f}]")
+    ag = diag["agreement_11pct_ka"]
+    ok_line("agreement of flagged sets (Jaccard) C vs D", f"{ag['jaccard']['C-D']:.2f}; rank correlation (Kendall) {ag['kendall_tau_C_D_ranks']:+.2f}", branch="└─")
+    del bb
+    pause()
+
+
+def d_site_screen(S, sid):
+    """How Method D scores one road: its own EB count, its neighbours, and where each method ranks it."""
+    cls()
+    status(S, "method D")
+    if not S.D:
+        con.print("  Method D results are not in this checkout.")
+        pause()
+        return
+    i = S.bt["pos"][sid]
+    sites, D = S.bt["sites"], S.D
+    r = sites.iloc[i]
+    con.print(Panel(Text(S.core.D_LABEL, style="bold yellow", justify="center"), border_style="yellow", box=box.ROUNDED, expand=False))
+    con.print(f"  [bold bright_white]{S.rank.loc[sid].road_name or sid}[/]  [grey62]{r.site_type}, {r.risk_length_mi:.3f} mi, "
+              f"backtest model frozen at 2022[/]\n")
+    row = D["dist"][i]
+    nbr, dist_m = row.indices, row.data
+    w = D["w"][i].toarray().ravel()[nbr] if len(nbr) else np.array([])
+    tb = Table(box=box.SIMPLE_HEAD, header_style="bold bright_white", title=f"Neighbours within 250 m ({len(nbr)})", title_style="bold bright_white")
+    for c_, j in (("neighbour", "left"), ("type", "left"), ("distance m", "right"), ("weight w", "right"), ("N_j (crashes/yr)", "right"), ("w * N_j", "right")):
+        tb.add_column(c_, justify=j)
+    for k in np.argsort(-w)[:8]:
+        j = nbr[k]
+        nm = str(S.rank.loc[str(sites.site_id.iloc[j])].road_name or sites.site_id.iloc[j])[:30]
+        tb.add_row(nm, sites.site_type.iloc[j], f"{dist_m[k]:.0f}", f"{w[k]:.3f}", f"{D['n_eb'][j]:.3f}", f"{w[k] * D['n_eb'][j]:.4f}")
+    if len(nbr) > 8:
+        tb.add_row(f"... {len(nbr) - 8} more", "", "", "", "", "", style="grey50")
+    con.print(tb) if len(nbr) else con.print("  [grey62]No neighbour within 250 m: this site keeps its own count.[/]")
+    nb_term = float((w * D["n_eb"][nbr]).sum()) if len(nbr) else 0.0
+    a = D["alpha"]
+    con.print(f"\n  [bold bright_white]N_i[/] (method C EB count)      {D['n_eb'][i]:.4f} crashes/yr")
+    con.print(f"  [bold bright_white]sum w N_j[/] (neighbour average) {nb_term:.4f}")
+    con.print(f"  [bold bright_white]N~_i[/] = {a} x {D['n_eb'][i]:.4f} + {1 - a:.1f} x {nb_term:.4f} = [bold]{D['n_tilde'][i]:.4f}[/]")
+    con.print(f"  x P(KABC|crash) {D['p_kabc'][i]:.3f} x P(KA|KABC) {D['p_ka'][i]:.3f} / {r.risk_length_mi:.3f} mi = "
+              f"[bold]{D['rate'][i]:.4f}[/] K+A per mile per year\n")
+    fl_c = bool(S.bt["frame"].flagged.iloc[i])
+    g = Table.grid(padding=(0, 3))
+    for h_ in ("", "rank (of " + f"{len(sites):,})", "flagged at 11%"):
+        g.add_column(justify="right" if h_ else "left")
+    g.add_row(Text("HIN", style="grey62"), "", Text("yes" if r.in_hin else "no", style="bold cyan" if r.in_hin else "grey62"))
+    g.add_row(Text("ATSC (C)", style="grey62"), f"#{int(D['rank_c'][i]):,}", Text("yes" if fl_c else "no", style="bold red" if fl_c else "grey62"))
+    g.add_row(Text("NS-EB (D)", style="grey62"), f"#{int(D['rank'][i]):,}", Text("yes" if D["flagged"][i] else "no", style="bold green" if D["flagged"][i] else "grey62"))
+    con.print(g)
+    fields = S.hist["fields"]
+    yrs = S.hist["sites"].get(sid, {})
+    ka = sum(o[fields.index("K")] + o[fields.index("A")] for o in (yrs.get(str(y), [0] * len(fields)) for y in (2023, 2024, 2025)))
+    con.print(f"\n  Observed K+A here in 2023-2025: [bold]{ka}[/]. D moves this site {int(D['rank_c'][i]) - int(D['rank'][i]):+,} places versus C.")
+    pause()
+
+
 def help_home(S):
     con.print("  Type a road name or site ID to evaluate it   [grey50](e.g. holleman, texas ave, wellborn, 17683)[/]\n")
     menu([("top", "riskiest sites"), ("map", "city map"), ("stats", "network overview"), ("memos", "sites with memos")])
-    menu([("hin", "ATSC vs HIN"), ("calib", "calibration"), ("test", "full self-test"), ("lucky", "random flagged site"), ("exit", "quit")])
+    menu([("hin", "ATSC vs HIN"), ("nseb", "method D (post-hoc)"), ("calib", "calibration"), ("test", "full self-test"), ("lucky", "random flagged site"), ("exit", "quit")])
     con.print()
 
 
@@ -975,6 +1214,8 @@ def main():
                 break
             if k == "hin":
                 board_screen(S)
+            elif k in ("nseb", "d"):
+                nseb_screen(S)
             elif k == "map":
                 map_screen(S)
             elif k == "stats":
@@ -1035,6 +1276,8 @@ def main():
                 sweep_screen(S, sid)
             elif k == "9" and sid in S.memos:
                 memo_screen(S, sid)
+            elif k == "d" and S.D:
+                d_site_screen(S, sid)
             elif k == "m":
                 map_screen(S, sid)
             elif k == "r":

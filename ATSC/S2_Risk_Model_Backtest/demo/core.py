@@ -12,7 +12,7 @@ from S2_Risk_Model_Backtest.citywide import (combine, prediction_frame, ranking_
     score_rank, evaluate, seeded_leakage_checks)
 from S2_Risk_Model_Backtest.citywide_models import (Encoder, load_models, predict_all, predict_lgb,
     predict_share, eb_annual)
-from S2_Risk_Model_Backtest.ranking import flag_by_length, fsi_rate, flagged_share
+from S2_Risk_Model_Backtest.ranking import flag_by_length, fsi_rate, flagged_share, rank_sites
 from S2_Risk_Model_Backtest.artifacts import file_hash
 from S2_Risk_Model_Backtest.explain_text import describe
 ROOT = Path(__file__).resolve().parent
@@ -107,3 +107,64 @@ def snapshot_from_cache():
             except ValueError: pass
     return {'metadata': meta, 'sites': recs('snapshot_sites.parquet'), 'features': feats,
             'history': recs('history.parquet'), 'test_crashes': test_crash_records()}
+
+
+# ---------------------------------------------------------------- Method D (NS-EB), post-hoc extension
+BUNDLE_D = ROOT.parents[1] / 'integration/artifacts/s2-citywide-v1.2.1-nseb'
+D_LABEL = ('post-hoc extension, hyperparameters selected on pre-2023 rolling origin; '
+           'not the FSR primary method')
+
+
+def nseb_artifacts():
+    """Frozen Method D results (v1.2.1), or None if the folder is not in this checkout."""
+    if not (BUNDLE_D/'manifest.json').exists():
+        return None
+    return {name: read_json(BUNDLE_D/f'{name}.json') for name in
+            ('manifest', 'nseb_backtest', 'nseb_rolling_origin', 'nseb_contiguity', 'spatial_diagnostics')}
+
+
+def nseb_live(bt, alpha, h, radius_m=250.0):
+    """Recompute Method D on the frozen-2022 backtest models: graph, smoothing, severity, ranking.
+
+    Uses S2's own nseb functions. Returns the arrays the screens need.
+    """
+    from S2_Risk_Model_Backtest import nseb
+    sites, fut, cfg = bt['sites'], bt['fut'], bt['cfg']
+    xy = fut[['x_m', 'y_m']].to_numpy(float)
+    dist, n_pairs = nseb.distance_matrix(xy, radius_m)
+    w = nseb.adjacency(dist, h)
+    c = bt['preds']['ML-EB']
+    p_kabc = np.zeros(len(sites))
+    p_ka = np.zeros(len(sites))
+    for kind in ('segment', 'intersection'):
+        m = (fut.site_type == kind).to_numpy()
+        F = bt['models'][kind]
+        p_kabc[m] = predict_share(F['s1'], fut[m], cfg['sev_prior_m'])
+        p_ka[m] = predict_share(F['s2'], fut[m], cfg['sev_prior_m'])
+    d = nseb.ns_eb(c['n_eb'], p_kabc, p_ka, w, alpha)
+    L = sites.risk_length_mi.to_numpy(float)
+    ids = sites.site_id.astype(str).to_numpy()
+    ids_int = sites.site_id.astype(int).to_numpy()
+    rate = d['ka']/L
+    rank = rank_sites(ids_int, rate)
+    flagged = flag_by_length(rank, L, share=cfg['flag_share'], tolerance=cfg['flag_tolerance'], allow_zero_lengths=True)
+    rank_c = rank_sites(ids_int, c['ka']/L)
+    c1 = nseb.ns_eb(c['n_eb'], p_kabc, p_ka, w, 1.0)
+    return dict(nseb=nseb, dist=dist, w=w, pairs=int(n_pairs), alpha=alpha, h=h, p_kabc=p_kabc, p_ka=p_ka,
+                n_eb=c['n_eb'], n_tilde=d['n_tilde'], ka=d['ka'], kabc=d['kabc'], rate=rate, rank=rank, flagged=flagged,
+                rank_c=rank_c, alpha1_equals_c=bool(np.array_equal(c1['ka'], c['ka'])),
+                hash=nseb.rank_hash(ids, rate, rank, flagged),
+                isolated=int((np.asarray(w.sum(axis=1)).ravel() == 0).sum()))
+
+
+def nseb_masks(bt, D, target, share):
+    """Flag sets for A, B, C, D at a length share (icd lengths), as sets of site ids."""
+    ids = bt['sites'].site_id.astype(str).to_numpy()
+    L = bt['sites'].risk_length_mi.to_numpy(float)
+    key = 'ka' if target == 'KA' else 'kabc'
+    out = {'A': set(ids[bt['sites'].in_hin.astype(bool)])}
+    arrays = {'B': bt['preds']['SPF+EB'][key], 'C': bt['preds']['ML-EB'][key], 'D': D[key]}
+    for name, arr in arrays.items():
+        rank = score_rank(ids.astype(int), arr/L)
+        out[name] = set(ids[flag_by_length(rank, L, share, tolerance=None, allow_zero_lengths=True)])
+    return out
