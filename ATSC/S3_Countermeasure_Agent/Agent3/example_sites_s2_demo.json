@@ -1,0 +1,1413 @@
+[
+  {
+    "site_id": "17683",
+    "site_type": "signalized intersection",
+    "crash_patterns": [
+      "all"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "HOLLEMAN DR & HOLLEMAN E DR & Texas Ave",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/17683.evidence.json",
+      "evidence_blob_sha": "3d1059cc0591e5a27e8014966b7928e471f0b974",
+      "notes": "Matcher input copied exactly from the saved run; additional context below is preserved for traceability. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "17683",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "HOLLEMAN DR & HOLLEMAN E DR & Texas Ave",
+      "jurisdiction": "City/TxDOT",
+      "signalized": true,
+      "length_mi": 0.0473,
+      "rank": 3,
+      "rank_city_actionable": 1,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 19.737569,
+      "annual_fsi": 0.934544,
+      "annual_kabc": 9.843697,
+      "eb_weight": 0.095617,
+      "aadt": 56572,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (56,572 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "7 marked crossings within 30 m",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "33 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 5,
+          "text": "signalized",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 62,
+      "k": 0,
+      "a": 4,
+      "b": 18,
+      "c": 12,
+      "o": 28,
+      "u": 0,
+      "angle": 6,
+      "rear_end": 14,
+      "run_off_road": 10,
+      "opposite_direction": 25,
+      "head_on": 0,
+      "left_turn_opposing": 25,
+      "sideswipe": 3,
+      "night": 20,
+      "wet": 4,
+      "years": "2023-2025",
+      "ka": 4,
+      "kabc": 34,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "17898",
+    "site_type": "signalized intersection",
+    "crash_patterns": [
+      "rear_end"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "SOUTHWEST E PKWY & SOUTHWEST PKWY & Texas Ave",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/17898.evidence.json",
+      "evidence_blob_sha": "01d4900a16c2a93714fc2a0a38a568ab4ecd85f8",
+      "notes": "Matcher input copied exactly from the saved run; additional context below is preserved for traceability. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "17898",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "SOUTHWEST E PKWY & SOUTHWEST PKWY & Texas Ave",
+      "jurisdiction": "City/TxDOT",
+      "signalized": true,
+      "length_mi": 0.0473,
+      "rank": 4,
+      "rank_city_actionable": 2,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 16.138628,
+      "annual_fsi": 0.76414,
+      "annual_kabc": 10.40305,
+      "eb_weight": 0.092934,
+      "aadt": 62980,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (62,980 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "6 marked crossings within 30 m",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "20 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 5,
+          "text": "signalized",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 55,
+      "k": 1,
+      "a": 1,
+      "b": 21,
+      "c": 10,
+      "o": 22,
+      "u": 0,
+      "angle": 3,
+      "rear_end": 17,
+      "run_off_road": 5,
+      "opposite_direction": 22,
+      "head_on": 0,
+      "left_turn_opposing": 22,
+      "sideswipe": 3,
+      "night": 18,
+      "wet": 5,
+      "years": "2023-2025",
+      "ka": 2,
+      "kabc": 33,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "16923",
+    "site_type": "signalized intersection",
+    "crash_patterns": [
+      "all"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "FM2818 & WELSH AVE",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/16923.evidence.json",
+      "evidence_blob_sha": "c9a8303966b486cead31cbfc2830f42c64993246",
+      "notes": "Matcher input copied exactly from the saved run; additional context below is preserved for traceability. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "16923",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "FM2818 & WELSH AVE",
+      "jurisdiction": "City/TxDOT",
+      "signalized": true,
+      "length_mi": 0.0473,
+      "rank": 5,
+      "rank_city_actionable": 3,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 15.349996,
+      "annual_fsi": 0.726799,
+      "annual_kabc": 7.522692,
+      "eb_weight": 0.133147,
+      "aadt": 38983,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (38,983 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "signalized",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "10 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 5,
+          "text": "1 schools within 400 m",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 40,
+      "k": 0,
+      "a": 1,
+      "b": 14,
+      "c": 6,
+      "o": 19,
+      "u": 0,
+      "angle": 6,
+      "rear_end": 8,
+      "run_off_road": 4,
+      "opposite_direction": 16,
+      "head_on": 0,
+      "left_turn_opposing": 16,
+      "sideswipe": 1,
+      "night": 12,
+      "wet": 4,
+      "years": "2023-2025",
+      "ka": 1,
+      "kabc": 21,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "17120",
+    "site_type": "signalized intersection",
+    "crash_patterns": [
+      "angle",
+      "rear_end"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "F&B RD & FM2818",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/17120.evidence.json",
+      "evidence_blob_sha": "4bcab73adbf68b906012806bc8710ad633e07d65",
+      "notes": "Matcher input copied exactly from the saved run; additional context below is preserved for traceability. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "17120",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "F&B RD & FM2818",
+      "jurisdiction": "City/TxDOT",
+      "signalized": true,
+      "length_mi": 0.0473,
+      "rank": 8,
+      "rank_city_actionable": 4,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 11.958524,
+      "annual_fsi": 0.566218,
+      "annual_kabc": 5.421774,
+      "eb_weight": 0.157713,
+      "aadt": 17679,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (17,679 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "2 bus stops within 200 m",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "signalized",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 5,
+          "text": "4 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 26,
+      "k": 0,
+      "a": 1,
+      "b": 7,
+      "c": 6,
+      "o": 12,
+      "u": 0,
+      "angle": 7,
+      "rear_end": 13,
+      "run_off_road": 1,
+      "opposite_direction": 3,
+      "head_on": 1,
+      "left_turn_opposing": 2,
+      "sideswipe": 2,
+      "night": 5,
+      "wet": 1,
+      "years": "2023-2025",
+      "ka": 1,
+      "kabc": 14,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "17161",
+    "site_type": "signalized intersection",
+    "crash_patterns": [
+      "rear_end"
+    ],
+    "area_type": "urban",
+    "time_of_day": "night",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "HOLLEMAN DR & HOLLEMAN W DR & Wellborn Rd",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/17161.evidence.json",
+      "evidence_blob_sha": "2709309c9f819c41ee544549b16ab75fa5db8ff5",
+      "notes": "Matcher input copied exactly from the saved run; additional context below is preserved for traceability. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "17161",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "HOLLEMAN DR & HOLLEMAN W DR & Wellborn Rd",
+      "jurisdiction": "City/TxDOT",
+      "signalized": true,
+      "length_mi": 0.0473,
+      "rank": 9,
+      "rank_city_actionable": 5,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 11.648874,
+      "annual_fsi": 0.551557,
+      "annual_kabc": 5.042881,
+      "eb_weight": 0.107685,
+      "aadt": 44396,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (44,396 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "37 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "signalized",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 5,
+          "text": "16 injury crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 51,
+      "k": 0,
+      "a": 3,
+      "b": 11,
+      "c": 2,
+      "o": 33,
+      "u": 2,
+      "angle": 9,
+      "rear_end": 15,
+      "run_off_road": 5,
+      "opposite_direction": 14,
+      "head_on": 0,
+      "left_turn_opposing": 14,
+      "sideswipe": 7,
+      "night": 20,
+      "wet": 3,
+      "years": "2023-2025",
+      "ka": 3,
+      "kabc": 16,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "17188",
+    "site_type": "unsignalized intersection",
+    "crash_patterns": [
+      "angle"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "MADISON ST & Wellborn Rd",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/17188.evidence.json",
+      "evidence_blob_sha": "ea9f7a35bd202b02930567d4c72254eb2a452390",
+      "notes": "Matcher input copied exactly from the saved run; additional context below is preserved for traceability. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "17188",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "MADISON ST & Wellborn Rd",
+      "jurisdiction": "City/TxDOT",
+      "signalized": false,
+      "length_mi": 0.0473,
+      "rank": 14,
+      "rank_city_actionable": 9,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 9.884993,
+      "annual_fsi": 0.468039,
+      "annual_kabc": 2.862444,
+      "eb_weight": 0.265279,
+      "aadt": 33979,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (33,979 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "11 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "1 restaurants within 100 m",
+          "direction": "lowers risk"
+        },
+        {
+          "rank": 5,
+          "text": "on a state route (TxDOT)",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 17,
+      "k": 0,
+      "a": 2,
+      "b": 3,
+      "c": 3,
+      "o": 8,
+      "u": 1,
+      "angle": 11,
+      "rear_end": 2,
+      "run_off_road": 2,
+      "opposite_direction": 1,
+      "head_on": 1,
+      "left_turn_opposing": 0,
+      "sideswipe": 0,
+      "night": 2,
+      "wet": 1,
+      "years": "2023-2025",
+      "ka": 2,
+      "kabc": 8,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "16620",
+    "site_type": "unsignalized intersection",
+    "crash_patterns": [
+      "angle",
+      "rear_end"
+    ],
+    "area_type": "urban",
+    "time_of_day": "night",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "LINCOLN AVE & Texas Ave",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/16620.evidence.json",
+      "evidence_blob_sha": "439d0f90fbd5811e173ff0dd5737e2a7acbe2db5",
+      "notes": "Matcher input copied exactly from the saved run; additional context below is preserved for traceability. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "16620",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "LINCOLN AVE & Texas Ave",
+      "jurisdiction": "City/TxDOT",
+      "signalized": false,
+      "length_mi": 0.0473,
+      "rank": 19,
+      "rank_city_actionable": 13,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 7.102229,
+      "annual_fsi": 0.33628,
+      "annual_kabc": 3.944056,
+      "eb_weight": 0.207201,
+      "aadt": 53382,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 3,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (53,382 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "60 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "22 injury crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "3-leg intersection",
+          "direction": "lowers risk"
+        },
+        {
+          "rank": 5,
+          "text": "1 schools within 400 m",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 19,
+      "k": 0,
+      "a": 0,
+      "b": 6,
+      "c": 3,
+      "o": 10,
+      "u": 0,
+      "angle": 7,
+      "rear_end": 10,
+      "run_off_road": 1,
+      "opposite_direction": 1,
+      "head_on": 0,
+      "left_turn_opposing": 1,
+      "sideswipe": 0,
+      "night": 7,
+      "wet": 2,
+      "years": "2023-2025",
+      "ka": 0,
+      "kabc": 9,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "18952",
+    "site_type": "segment",
+    "crash_patterns": [
+      "angle"
+    ],
+    "area_type": "urban",
+    "time_of_day": "night",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "SOUTHWEST PKWY",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/30171b026f922af3bb94658bb38a55108d17f376/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/ranking.csv",
+      "evidence_blob_sha": "346b1c9af9d958773bc745c43f2b4a3b97a4a78d",
+      "manifest_url": "https://github.com/kabir-singh19/AICorps4/blob/30171b026f922af3bb94658bb38a55108d17f376/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/manifest.json",
+      "notes": "Segment profile and aggregate crashes copied from S2 ranking.csv. Crash patterns derived only from known angle/rear-end counts using at least 2 crashes and 25% share; night requires at least 2 and one-third share. Other pattern counts unavailable or nonspecific. Urban denotes the College Station city-network demo context. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "18952",
+      "site_type": "segment",
+      "road_name": "SOUTHWEST PKWY",
+      "jurisdiction": "City",
+      "median_type": "0",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "length_mi": 0.0914,
+      "fsi_rate": 1.19005,
+      "annual_fsi": 0.108813,
+      "annual_kabc": 0.929048,
+      "eb_weight": 0.219894,
+      "aadt": 10520.0,
+      "speed_limit": 30.0,
+      "num_lanes": 4.0,
+      "legs": null,
+      "rank": 117,
+      "rank_city_actionable": 78,
+      "signalized": false,
+      "flagged": true,
+      "in_hin": true,
+      "aadt_imputed": false,
+      "model": "S2 method C (ML-EB), forecast year 2026",
+      "recorded_explanation": "raises risk: traffic exposure (10,520 vehicles/day); raises risk: 221 m to the nearest intersection; raises risk: 40 crashes on sites within 250 m in the last 3 years; raises risk: segment length 0.09 mi; raises risk: 2 restaurants within 100 m"
+    },
+    "crash_breakdown": {
+      "k": null,
+      "a": null,
+      "b": null,
+      "c": null,
+      "o": null,
+      "u": null,
+      "head_on": null,
+      "left_turn_opposing": null,
+      "sideswipe": null,
+      "run_off_road": null,
+      "pedestrian": null,
+      "bicycle": null,
+      "total": 7,
+      "ka": 1,
+      "kabc": 4,
+      "angle": 5,
+      "rear_end": 0,
+      "single_vehicle": 0,
+      "opposite_direction": 1,
+      "night": 4,
+      "wet": 0,
+      "years": "2023-2025",
+      "notes": [
+        "Counts copied from the saved S2 ranking export. Individual severity categories, head-on, opposing left-turn, and sideswipe counts are unavailable in this export; null means unknown, not zero.",
+        "Single-vehicle counts are not confirmed roadway-departure crashes. Opposite-direction counts are not confirmed head-on crashes. Neither is used to infer those specific crash patterns."
+      ]
+    }
+  },
+  {
+    "site_id": "21857",
+    "site_type": "segment",
+    "crash_patterns": [
+      "rear_end"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "ROCK PRAIRE RD",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/30171b026f922af3bb94658bb38a55108d17f376/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/ranking.csv",
+      "evidence_blob_sha": "346b1c9af9d958773bc745c43f2b4a3b97a4a78d",
+      "manifest_url": "https://github.com/kabir-singh19/AICorps4/blob/30171b026f922af3bb94658bb38a55108d17f376/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/manifest.json",
+      "notes": "Segment profile and aggregate crashes copied from S2 ranking.csv. Crash patterns derived only from known angle/rear-end counts using at least 2 crashes and 25% share; night requires at least 2 and one-third share. Other pattern counts unavailable or nonspecific. Urban denotes the College Station city-network demo context. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "21857",
+      "site_type": "segment",
+      "road_name": "ROCK PRAIRE RD",
+      "jurisdiction": "City",
+      "median_type": "0",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "length_mi": 0.0782,
+      "fsi_rate": 0.69625,
+      "annual_fsi": 0.054421,
+      "annual_kabc": 0.90805,
+      "eb_weight": 0.203306,
+      "aadt": 21507.0,
+      "speed_limit": 50.0,
+      "num_lanes": 4.0,
+      "legs": null,
+      "rank": 185,
+      "rank_city_actionable": 120,
+      "signalized": true,
+      "flagged": true,
+      "in_hin": true,
+      "aadt_imputed": false,
+      "model": "S2 method C (ML-EB), forecast year 2026",
+      "recorded_explanation": "raises risk: traffic exposure (21,507 vehicles/day); raises risk: 90 crashes on sites within 250 m in the last 3 years; raises risk: 43 injury crashes on sites within 250 m in the last 3 years; raises risk: 0 degrees of curve per mile; raises risk: 1 traffic signals within 30 m"
+    },
+    "crash_breakdown": {
+      "k": null,
+      "a": null,
+      "b": null,
+      "c": null,
+      "o": null,
+      "u": null,
+      "head_on": null,
+      "left_turn_opposing": null,
+      "sideswipe": null,
+      "run_off_road": null,
+      "pedestrian": null,
+      "bicycle": null,
+      "total": 7,
+      "ka": 0,
+      "kabc": 2,
+      "angle": 1,
+      "rear_end": 2,
+      "single_vehicle": 1,
+      "opposite_direction": 2,
+      "night": 2,
+      "wet": 3,
+      "years": "2023-2025",
+      "notes": [
+        "Counts copied from the saved S2 ranking export. Individual severity categories, head-on, opposing left-turn, and sideswipe counts are unavailable in this export; null means unknown, not zero.",
+        "Single-vehicle counts are not confirmed roadway-departure crashes. Opposite-direction counts are not confirmed head-on crashes. Neither is used to infer those specific crash patterns."
+      ]
+    }
+  },
+  {
+    "site_id": "19628",
+    "site_type": "segment",
+    "crash_patterns": [
+      "angle"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "HOLLEMAN DR",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/30171b026f922af3bb94658bb38a55108d17f376/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/ranking.csv",
+      "evidence_blob_sha": "346b1c9af9d958773bc745c43f2b4a3b97a4a78d",
+      "manifest_url": "https://github.com/kabir-singh19/AICorps4/blob/30171b026f922af3bb94658bb38a55108d17f376/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/manifest.json",
+      "notes": "Segment profile and aggregate crashes copied from S2 ranking.csv. Crash patterns derived only from known angle/rear-end counts using at least 2 crashes and 25% share; night requires at least 2 and one-third share. Other pattern counts unavailable or nonspecific. Urban denotes the College Station city-network demo context. Current matcher does not screen all road attributes."
+    },
+    "s2_profile": {
+      "site_id": "19628",
+      "site_type": "segment",
+      "road_name": "HOLLEMAN DR",
+      "jurisdiction": "City",
+      "median_type": "0",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "length_mi": 0.086,
+      "fsi_rate": 0.393729,
+      "annual_fsi": 0.033872,
+      "annual_kabc": 0.91131,
+      "eb_weight": 0.22551,
+      "aadt": 14442.0,
+      "speed_limit": 30.0,
+      "num_lanes": 2.0,
+      "legs": null,
+      "rank": 307,
+      "rank_city_actionable": 173,
+      "signalized": false,
+      "flagged": true,
+      "in_hin": true,
+      "aadt_imputed": false,
+      "model": "S2 method C (ML-EB), forecast year 2026",
+      "recorded_explanation": "raises risk: traffic exposure (14,442 vehicles/day); raises risk: 202 m to the nearest intersection; raises risk: 551 degrees of curve per mile; raises risk: 7 crashes on sites within 250 m in the last 3 years; raises risk: 2 marked crossings within 30 m"
+    },
+    "crash_breakdown": {
+      "k": null,
+      "a": null,
+      "b": null,
+      "c": null,
+      "o": null,
+      "u": null,
+      "head_on": null,
+      "left_turn_opposing": null,
+      "sideswipe": null,
+      "run_off_road": null,
+      "pedestrian": null,
+      "bicycle": null,
+      "total": 6,
+      "ka": 0,
+      "kabc": 2,
+      "angle": 3,
+      "rear_end": 0,
+      "single_vehicle": 2,
+      "opposite_direction": 0,
+      "night": 1,
+      "wet": 2,
+      "years": "2023-2025",
+      "notes": [
+        "Counts copied from the saved S2 ranking export. Individual severity categories, head-on, opposing left-turn, and sideswipe counts are unavailable in this export; null means unknown, not zero.",
+        "Single-vehicle counts are not confirmed roadway-departure crashes. Opposite-direction counts are not confirmed head-on crashes. Neither is used to infer those specific crash patterns."
+      ]
+    }
+  },
+  {
+    "site_id": "16334",
+    "site_type": "signalized intersection",
+    "crash_patterns": [
+      "rear_end"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "FM2818 & LONGMIRE DR",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/16334.evidence.json",
+      "evidence_blob_sha": "cb1fdbe795b6645bec990ff8138789196c60610d",
+      "notes": "Matcher input copied exactly from the saved run."
+    },
+    "s2_profile": {
+      "site_id": "16334",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "FM2818 & LONGMIRE DR",
+      "jurisdiction": "City/TxDOT",
+      "signalized": true,
+      "length_mi": 0.0473,
+      "rank": 36,
+      "rank_city_actionable": 23,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 4.34585,
+      "annual_fsi": 0.205769,
+      "annual_kabc": 4.131436,
+      "eb_weight": 0.243711,
+      "aadt": 35912,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (35,912 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "signalized",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "8 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 5,
+          "text": "1 traffic signals within 30 m",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 30,
+      "k": 0,
+      "a": 1,
+      "b": 10,
+      "c": 4,
+      "o": 15,
+      "u": 0,
+      "angle": 6,
+      "rear_end": 12,
+      "run_off_road": 1,
+      "opposite_direction": 8,
+      "head_on": 1,
+      "left_turn_opposing": 7,
+      "sideswipe": 1,
+      "night": 9,
+      "wet": 4,
+      "years": "2023-2025",
+      "ka": 1,
+      "kabc": 15,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "16368",
+    "site_type": "unsignalized intersection",
+    "crash_patterns": [
+      "angle",
+      "run_off_road"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "SH0040 & VICTORIA AVE",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/16368.evidence.json",
+      "evidence_blob_sha": "e505bb3f0f553cc34de999d75d5baf87ada54dec",
+      "notes": "Matcher input copied exactly from the saved run."
+    },
+    "s2_profile": {
+      "site_id": "16368",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "SH0040 & VICTORIA AVE",
+      "jurisdiction": "City/TxDOT",
+      "signalized": false,
+      "length_mi": 0.0473,
+      "rank": 24,
+      "rank_city_actionable": 16,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 5.668464,
+      "annual_fsi": 0.268393,
+      "annual_kabc": 1.443696,
+      "eb_weight": 0.456615,
+      "aadt": 17819,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (17,819 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "on a state route (TxDOT)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "TxDOT traffic count available",
+          "direction": "lowers risk"
+        },
+        {
+          "rank": 5,
+          "text": "2 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 6,
+      "k": 0,
+      "a": 2,
+      "b": 1,
+      "c": 2,
+      "o": 1,
+      "u": 0,
+      "angle": 3,
+      "rear_end": 1,
+      "run_off_road": 2,
+      "opposite_direction": 0,
+      "head_on": 0,
+      "left_turn_opposing": 0,
+      "sideswipe": 0,
+      "night": 1,
+      "wet": 0,
+      "years": "2023-2025",
+      "ka": 2,
+      "kabc": 5,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "16381",
+    "site_type": "unsignalized intersection",
+    "crash_patterns": [
+      "rear_end"
+    ],
+    "area_type": "urban",
+    "time_of_day": "night",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "RAINTREE DR & SH0006 & SOUTHWEST E PKWY",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/16381.evidence.json",
+      "evidence_blob_sha": "695f2e652ca90bb04b1f630a618f2e3c6402f456",
+      "notes": "Matcher input copied exactly from the saved run."
+    },
+    "s2_profile": {
+      "site_id": "16381",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "RAINTREE DR & SH0006 & SOUTHWEST E PKWY",
+      "jurisdiction": "City/TxDOT",
+      "signalized": false,
+      "length_mi": 0.0473,
+      "rank": 35,
+      "rank_city_actionable": 22,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 4.429584,
+      "annual_fsi": 0.209734,
+      "annual_kabc": 4.377204,
+      "eb_weight": 0.159751,
+      "aadt": 69454,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 4,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (69,454 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "4-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "15 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "TxDOT traffic count available",
+          "direction": "lowers risk"
+        },
+        {
+          "rank": 5,
+          "text": "12 injury crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 27,
+      "k": 0,
+      "a": 0,
+      "b": 7,
+      "c": 2,
+      "o": 18,
+      "u": 0,
+      "angle": 5,
+      "rear_end": 16,
+      "run_off_road": 4,
+      "opposite_direction": 0,
+      "head_on": 0,
+      "left_turn_opposing": 0,
+      "sideswipe": 1,
+      "night": 12,
+      "wet": 5,
+      "years": "2023-2025",
+      "ka": 0,
+      "kabc": 9,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "16493",
+    "site_type": "signalized intersection",
+    "crash_patterns": [
+      "rear_end"
+    ],
+    "area_type": "urban",
+    "time_of_day": "unknown",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "AGRONOMY RD & OLSEN BOULEVARD & University Dr",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/16493.evidence.json",
+      "evidence_blob_sha": "8d3c9cbecf0d338194afcb61326a04eb9f56005d",
+      "notes": "Matcher input copied exactly from the saved run."
+    },
+    "s2_profile": {
+      "site_id": "16493",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "AGRONOMY RD & OLSEN BOULEVARD & University Dr",
+      "jurisdiction": "City/TxDOT",
+      "signalized": true,
+      "length_mi": 0.0473,
+      "rank": 33,
+      "rank_city_actionable": 21,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 4.683558,
+      "annual_fsi": 0.221759,
+      "annual_kabc": 2.317216,
+      "eb_weight": 0.265129,
+      "aadt": 37010,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 5,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (37,010 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "5-leg intersection",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "signalized",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 4,
+          "text": "6 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 5,
+          "text": "1 schools within 400 m",
+          "direction": "raises risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 16,
+      "k": 0,
+      "a": 0,
+      "b": 2,
+      "c": 1,
+      "o": 13,
+      "u": 0,
+      "angle": 1,
+      "rear_end": 5,
+      "run_off_road": 0,
+      "opposite_direction": 9,
+      "head_on": 0,
+      "left_turn_opposing": 9,
+      "sideswipe": 0,
+      "night": 1,
+      "wet": 0,
+      "years": "2023-2025",
+      "ka": 0,
+      "kabc": 3,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  },
+  {
+    "site_id": "17262",
+    "site_type": "unsignalized intersection",
+    "crash_patterns": [
+      "rear_end",
+      "run_off_road"
+    ],
+    "area_type": "urban",
+    "time_of_day": "night",
+    "severity_scope": "K;A",
+    "example": false,
+    "road_name": "FM2347 & HOLIK ST",
+    "source": {
+      "data_kind": "real_site_snapshot_used_for_demo",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "evidence_url": "https://github.com/kabir-singh19/AICorps4/blob/main/ATSC/integration/artifacts/s2-citywide-v1.1-2026-11-08/memos/17262.evidence.json",
+      "evidence_blob_sha": "94d12fff8f150ebff92ddc598ba0c56f2004e49f",
+      "notes": "Matcher input copied exactly from the saved run."
+    },
+    "s2_profile": {
+      "site_id": "17262",
+      "run_id": "s2-citywide-v1.1-2026-11-08",
+      "site_type": "intersection",
+      "road_name": "FM2347 & HOLIK ST",
+      "jurisdiction": "City/TxDOT",
+      "signalized": false,
+      "length_mi": 0.0473,
+      "rank": 37,
+      "rank_city_actionable": 24,
+      "flagged": true,
+      "in_hin": true,
+      "fsi_rate": 4.319008,
+      "annual_fsi": 0.204498,
+      "annual_kabc": 1.293325,
+      "eb_weight": 0.453637,
+      "aadt": 30018,
+      "aadt_imputed": false,
+      "speed_limit": null,
+      "num_lanes": null,
+      "legs": 3,
+      "median_type": null,
+      "top_factors": [
+        {
+          "rank": 1,
+          "text": "traffic exposure (30,018 vehicles/day)",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 2,
+          "text": "40 crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 3,
+          "text": "3-leg intersection",
+          "direction": "lowers risk"
+        },
+        {
+          "rank": 4,
+          "text": "12 injury crashes on sites within 250 m in the last 3 years",
+          "direction": "raises risk"
+        },
+        {
+          "rank": 5,
+          "text": "TxDOT traffic count available",
+          "direction": "lowers risk"
+        }
+      ],
+      "model": "S2 method C (ML-EB), forecast year 2026"
+    },
+    "crash_breakdown": {
+      "total": 9,
+      "k": 0,
+      "a": 1,
+      "b": 2,
+      "c": 2,
+      "o": 4,
+      "u": 0,
+      "angle": 0,
+      "rear_end": 4,
+      "run_off_road": 3,
+      "opposite_direction": 1,
+      "head_on": 0,
+      "left_turn_opposing": 1,
+      "sideswipe": 0,
+      "night": 3,
+      "wet": 0,
+      "years": "2023-2025",
+      "ka": 1,
+      "kabc": 5,
+      "pedestrian": null,
+      "bicycle": null,
+      "notes": [
+        "Pedestrian and bicycle counts are not available: the delivered CRIS exports have no pedestrian or bicycle field.",
+        "run_off_road counts all single-vehicle crashes (CRIS manner of collision 'one motor vehicle'); it is a proxy, not a roadway-departure flag.",
+        "head_on = opposite direction, both going straight; left_turn_opposing = opposite direction with a left-turning vehicle (not head-on).",
+        "night = dark lighted, dark not lighted or dark unknown lighting; wet = wet or standing water."
+      ]
+    }
+  }
+]
